@@ -243,20 +243,68 @@ Dependencias de desarrollo:
 
 ## Instalación y Configuración
 
-### Clonar el repositorio
+### 1. Instalar Node.js
+
+Comprueba si ya lo tienes:
+
+```bash
+node -v
+npm -v
+```
+
+Si alguno de los dos comandos no se reconoce, instala la versión **LTS** de Node.js (npm viene incluido).
+
+**Windows** (con `winget`, desde PowerShell o CMD):
+
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e
+```
+
+**macOS / Linux**: descarga el instalador LTS desde [nodejs.org](https://nodejs.org) o usa tu gestor de paquetes (`brew install node`, `nvm install --lts`…).
+
+> [!IMPORTANT]
+> Cuando termine la instalación, **cierra y vuelve a abrir la terminal** (o VS Code entero) para que se reconozcan `node` y `npm`.
+
+### 2. Permitir scripts en PowerShell (solo Windows)
+
+Si al ejecutar `npm` en PowerShell aparece este error:
+
+```
+npm : No se puede cargar el archivo C:\Program Files\nodejs\npm.ps1 porque la ejecución de scripts está deshabilitada en este sistema.
+```
+
+ejecuta **una sola vez** en PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+Después **abre una terminal nueva** y `npm` funcionará con normalidad.
+
+> [!NOTE]
+> - `RemoteSigned` solo afecta a tu usuario: permite los scripts locales y sigue bloqueando los descargados de Internet que no estén firmados.
+> - Si prefieres no cambiar la política, puedes usar `npm.cmd run dev` en vez de `npm run dev`, o cambiar la terminal de VS Code a **Command Prompt** o **Git Bash**.
+
+### 3. Clonar el repositorio
 
 ```bash
 git clone https://github.com/jorgefdeez/DittoDex.git
 cd DittoDex
 ```
 
-### Instalar dependencias
+### 4. Instalar dependencias
 
 ```bash
 npm install
 ```
 
-### Configurar la clave de la API (opcional)
+Para comprobar que todo está bien instalado, puedes compilar el proyecto:
+
+```bash
+npm run build
+```
+
+### 5. Configurar la clave de la API (opcional)
 
 Crea un archivo `.env.local` en la raíz del proyecto con tu clave de la [Pokémon TCG API](https://dev.pokemontcg.io):
 
