@@ -64,8 +64,8 @@ DittoDex/
 │
 ├── README.md                    # ← Este archivo
 ├── package.json                 # Dependencias y scripts de npm
-├── next.config.ts               # Configuración de Next.js (imágenes remotas, Tailwind con Turbopack)
-├── tsconfig.json                # Configuración de TypeScript (alias @/ → src/)
+├── next.config.ts               # Configuración de Next.js 
+├── tsconfig.json                # Configuración de TypeScript 
 ├── eslint.config.mjs            # Reglas de ESLint (eslint-config-next)
 │
 ├── public/                      # Recursos estáticos
@@ -74,7 +74,7 @@ DittoDex/
 │
 └── src/
     ├── api/                     # Capa de datos
-    │   ├── axios.ts              # Cliente Axios: API key, reintentos (429 / 5xx / offline) y tipos de error
+    │   ├── axios.ts              # Cliente Axios: API key, reintentos y tipos de error
     │   └── pokemonTcg.ts         # getCards · getSets · getTypes · getRarities · buildQuery
     │
     ├── context/
@@ -93,9 +93,9 @@ DittoDex/
     │   │   ├── Navigator/        # Barra de navegación con logo y enlaces
     │   │   ├── Footer/           # Pie de página
     │   │   ├── Inicio/           # Portada con vídeo que lleva al catálogo
-    │   │   ├── Catalogo/         # Página de cartas: filtros, resultados, paginación y modal
+    │   │   ├── Catalogo/         # Página de cartas: filtros, resultados y paginación 
     │   │   ├── Filtros/          # Buscador, selector de set, tipo, rareza e idioma
-    │   │   ├── CardGrid/         # Rejilla de cartas con skeletons de carga
+    │   │   ├── CardGrid/         # Animación mientras se espera que carguen las cartas
     │   │   ├── Paginador/        # Paginación con ventana de 5 páginas
     │   │   ├── CartaModal/       # Ficha de la carta con datos, favoritos y precios
     │   │   ├── GraficaPrecios/   # Gráfica SVG interactiva del historial de precios
@@ -105,7 +105,7 @@ DittoDex/
     │   │   └── Logo/             # Logo de DittoDex
     │   │
     │   ├── utils/
-    │   │   ├── i18n.ts           # Diccionarios ES / EN / JP y traducción de tipos, rarezas y series
+    │   │   ├── i18n.ts           # Diccionarios ES / EN / JP y traducción de tipos, rarezas y series (cartas siempre en ingles)
     │   │   ├── prices.ts         # Resumen de precios de Cardmarket y formato en euros
     │   │   └── useReconnect.ts   # Hook que reintenta al volver la conexión o el foco
     │   │
